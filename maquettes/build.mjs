@@ -22,18 +22,21 @@ const pied = `<footer><p><b>${c.nom}</b><br>Coiffeur à Nice depuis ${c.depuis}<
 
 // Hasard reproductible pour les motifs dessinés
 let g = 7; const R = () => (g = g * 16807 % 2147483647) / 2147483647;
-const veines = (() => {
+const marbre = (H, N, cl) => {
   let s = '';
   // Veines longues et presque parallèles, finement brisées, bordées d'un voile clair
-  for (let i = 0; i < 30; i++) {
-    let x = -300 + R() * 1500, y = -120 + R() * 900; const pente = (i % 5 ? .42 : -.55) + (R() - .5) * .3, fort = i % 6 === 0;
+  for (let i = 0; i < N; i++) {
+    let x = -300 + R() * 1500, y = -120 + R() * H; const pente = (i % 5 ? .42 : -.55) + (R() - .5) * .3, fort = i % 6 === 0;
     let d = `M${x | 0} ${y | 0}`; const n = 30 + R() * 50 | 0;
     for (let k = 0; k < n; k++) { const a = pente + (R() - .5) * 1.5, l = 6 + R() * 20; x += Math.cos(a) * l; y += Math.sin(a) * l; d += `L${x.toFixed(1)} ${y.toFixed(1)}`; }
     if (fort) s += `<path d="${d}" stroke-width="70" opacity=".018"/>`;
     s += `<path d="${d}" stroke-width="${(fort ? 1.6 + R() : .4 + R() * .6).toFixed(1)}" opacity="${(fort ? .4 : .14 + R() * .25).toFixed(2)}"/>`;
   }
-  return `<svg class="veines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#e9dfd0" stroke-linejoin="round">${s}</g></svg>`;
-})();
+  return `<svg class="${cl}" viewBox="0 0 1600 ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#e9dfd0" stroke-linejoin="round">${s}</g></svg>`;
+};
+const veines = marbre(900, 30, 'veines'), sol = marbre(4200, 120, 'sol');
+// Miroir en arche : cadre noir, éclat du verre, et reflet dans le marbre poli
+const arc = (n, reflet) => `<span class="arc${reflet ? ' refl' : ''}"><i>${img(n)}</i>${reflet ? `<i class="bas" aria-hidden="true"><img data-i="${n}" alt=""></i>` : ''}</span>`;
 // Les plis de la cape rayée : des lignes parallèles déformées par trois plis
 const cape = (() => {
   let s = '';
@@ -60,15 +63,16 @@ const M = [
       salon: `<div class="ti">${veines}<h1>Le salon</h1></div><div class="mur">${['velours', 'produits', 'miroir', 'serretete', 'facade'].map(n => `<figure>${img(n)}</figure>`).join('')}<p>Marbre gris, menuiseries noires, velours bleu. L’enseigne annonce ${c.depuis}.</p></div>`,
       contact: `<div class="ti haut">${veines}<h1>${num}</h1><p>${adr}</p>${iti}</div><div class="cont">${heures}<div class="im">${img('facade')}</div></div>`,
     } },
-  { nom: 'Arche', note: 'Les grands miroirs arrondis. Clair, doux, très aéré.',
-    tete: `<header>${go('accueil', 'Styling <br>Coiffure', 'logo')}<nav>${nav()}</nav>${num}</header>`,
+  { nom: 'Miroir', note: 'Les miroirs en arche posés sur le marbre du salon.',
+    tete: `${sol}<header><nav>${nav(['femme', 'homme'])}</nav>${go('accueil', 'Styling Coiffure', 'logo')}<nav>${nav(['salon', 'contact'])}</nav></header>`,
     p: {
-      accueil: `<div class="hero"><h1>Prenez place face au miroir</h1><div><p>Salon de coiffure femme, homme et enfant à Nice ouest, depuis ${c.depuis}.</p>${appel}</div><div class="arches"><i>${img('casque')}</i><i>${img('salon')}</i><i>${img('velours')}</i></div></div>
-<div class="choix">${go('femme', '<h2>Femme</h2><p>Coupe, couleur, brushing, mise en plis, chignon</p>')}${go('homme', '<h2>Homme</h2><p>Ciseaux, tondeuse, coiffage, enfant</p>')}</div>`,
-      femme: `<div class="serv"><i>${img('casque')}</i><div><h1>Femme</h1><p class="ch">Venez avec une photo, ou juste une idée.</p>${ul(F, (n, d) => `<details${n === 'Coupe' ? ' open' : ''}><summary>${n}${prix}</summary><p>${d}</p></details>`)}${appel}</div></div>`,
-      homme: `<div class="serv"><i>${img('fauteuil')}</i><div><h1>Homme</h1><p class="ch">Une coupe nette, dans un vrai fauteuil de barbier.</p>${ul(H, (n, d, i) => `<details${i ? '' : ' open'}><summary>${n}${prix}</summary><p>${d}</p></details>`)}${appel}</div></div>`,
-      salon: `<div class="lieu"><h1>Murs clairs,<br>cadres noirs</h1><p>Un miroir par place, des rideaux épais, du velours bleu et la lumière d’une grosse lampe globe.</p><div class="rang"><i>${img('miroir')}</i><i>${img('produits')}</i><i>${img('velours')}</i><i>${img('serretete')}</i></div></div>`,
-      contact: `<div class="porte"><div><h1>Poussez<br>la porte</h1><p>${adr}</p><p>Fermée ? Sonnez.</p>${iti}</div><i><span>Horaires</span>${heures}${num}</i></div>`,
+      accueil: `<div class="hero"><h1>Prenez place face au miroir</h1><p>Salon de coiffure femme, homme et enfant à Nice ouest, depuis ${c.depuis}.</p>${appel}<div class="rang">${arc('produits', 1)}${arc('salon', 1)}${arc('velours', 1)}</div></div>
+<div class="choix">${go('femme', arc('casque') + '<h2>Femme</h2><p>Coupe, couleur, brushing, mise en plis, chignon</p>')}${go('homme', arc('fauteuil') + '<h2>Homme</h2><p>Ciseaux, tondeuse, coiffage, enfant</p>')}</div>
+<div class="fin"><h2>${adr}</h2><p>Du mardi au samedi, de 10h à 18h</p>${iti}</div>`,
+      femme: `<div class="serv">${arc('casque')}<div><h1>Femme</h1><p class="ch">Venez avec une photo, ou juste une idée.</p><ul>${ul(F, (n, d) => `<li><h2>${n}</h2>${prix}<p>${d}</p></li>`)}</ul>${appel}</div></div>`,
+      homme: `<div class="serv">${arc('fauteuil')}<div><h1>Homme</h1><p class="ch">Une coupe nette, dans un vrai fauteuil de barbier.</p><ul>${ul(H, (n, d) => `<li><h2>${n}</h2>${prix}<p>${d}</p></li>`)}</ul>${appel}</div></div>`,
+      salon: `<div class="hero"><h1>Le salon</h1><p>Du marbre gris, du velours bleu, un miroir par place et la lumière d’une grosse lampe globe.</p><div class="rang quatre">${arc('miroir', 1)}${arc('produits', 1)}${arc('velours', 1)}${arc('serretete', 1)}</div></div>`,
+      contact: `<div class="serv">${arc('vitrine')}<div><h1>${num}</h1><p class="ch">${adr}<br>Porte fermée ? Sonnez.</p>${iti}${heures}</div></div>`,
     } },
   { nom: 'Velours', note: 'Le bleu des fauteuils, les grosses lettres de la porte. Franc, moderne.',
     tete: `<header>${go('accueil', 'Styling Coiffure', 'logo')}<nav>${nav(['femme', 'homme', 'salon', 'contact'])}</nav></header>`,
