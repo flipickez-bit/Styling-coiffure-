@@ -1,0 +1,126 @@
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Couleurs relevées au salon : devanture, lettres de l'enseigne, murs, velours, marbre */
+:root{color-scheme:light;--noir:#17181b;--lettre:#ece5d6;--mur:#f3f1ec;--velours:#12426b;--velours2:#0c3152;--marbre:#6b655d;--encre:#1b1c1f;--marge:max(5vw,18px,(100vw - 1296px)/2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noir);color:var(--encre);font:17px/1.55 Hanken,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+h1,h2,.marque,.adresse{font-family:Caprasimo,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+h3{font-size:1.2rem;line-height:1.3;font-weight:700}
+p{max-width:62ch;text-wrap:pretty}
+:focus-visible{outline:3px solid #7db4e6;outline-offset:3px}
+section>.cadre{padding:clamp(56px,8vw,112px) var(--marge)}
+.saut{position:absolute;left:-999px;background:#fff;color:#000;padding:12px;z-index:9}.saut:focus{left:8px;top:8px}
+
+.haut{background:var(--noir);color:var(--lettre);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:8px var(--marge)}
+.haut nav{display:flex;gap:4px 26px;margin-left:auto}
+.haut nav a,footer nav a,footer address a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.haut nav a:hover,.haut nav a[aria-current],footer a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.haut .marque{font-size:1.45rem;text-decoration:none;min-height:44px;display:flex;align-items:center}
+
+/* La devanture : bandeau, porte, vitrine */
+.devanture{background:var(--noir);color:var(--lettre)}
+.devanture h1{display:flex;align-items:baseline;justify-content:space-between;gap:0 3vw;flex-wrap:wrap;padding:clamp(6px,1.4vw,20px) var(--marge) clamp(20px,2.6vw,38px)}
+.enseigne{font-size:clamp(3.2rem,7.1vw,7.4rem);line-height:.92;text-transform:uppercase;letter-spacing:-.005em;text-shadow:0 1px 0 #cfc6b2,0 2px 0 #b3a990,0 3px 0 #8f866f,0 8px 14px #000a}
+.enseigne span{display:inline-block}
+.since{font-size:clamp(1.1rem,1.9vw,1.9rem);text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 0 #8f866f}
+.vitrine{display:grid;grid-template-columns:1fr 1fr;border-block:10px solid #0d0e10}
+.porte{background:var(--velours);color:#fff;padding:clamp(32px,4.5vw,72px) var(--marge);display:flex;flex-direction:column;justify-content:center;gap:26px;border-right:10px solid #0d0e10}
+.intro{font-size:clamp(1.35rem,2.3vw,2.05rem);line-height:1.28;font-weight:500;max-width:24ch}
+.verre img{width:100%;height:clamp(440px,66vh,700px);object-fit:cover;object-position:50% 28%}
+.pratique{opacity:.92}
+.actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 24px;background:var(--velours);color:#fff;font-weight:700;text-decoration:none;border-radius:4px;transition:background-color .15s}
+.btn:hover{background:var(--velours2)}
+.btn.clair{background:var(--lettre);color:var(--noir)}.btn.clair:hover{background:#fff}
+.lien{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+.etat{display:flex;align-items:center;gap:10px;font-weight:600}.etat[hidden]{display:none}
+.etat::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid currentColor}
+.etat.ouvert::before{background:#8fe3a8;border-color:#8fe3a8}
+
+.metiers,.blocs{background:var(--mur)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(28px,4vw,52px)}
+.trio article{border-top:3px solid var(--noir);padding-top:18px}
+.trio h3{padding-block:4px;font-size:1.55rem;margin-bottom:6px}
+.trio h3 a{color:var(--velours);text-underline-offset:6px;text-decoration-thickness:2px}
+
+.visite{background:#fff}
+.visite .cadre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.plan{position:relative}.plan img{width:100%}
+.point{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #fff;background:var(--noir);color:#fff;font:700 1rem Hanken,sans-serif;cursor:pointer;padding:0;transition:background-color .15s,transform .15s}
+.point.actif{background:var(--velours);transform:scale(1.18)}
+.p1{left:16%;top:42%}.p2{left:70%;top:34%}.p3{left:73%;top:52%}.p4{left:50%;top:74%}
+.visite h2+p{margin-top:18px}
+.reperes{margin-top:28px;counter-reset:r}
+.reperes li{counter-increment:r;position:relative;padding:14px 16px 14px 60px;border-radius:4px;transition:background-color .15s}
+.reperes li::before{content:counter(r);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--noir);color:#fff;font-weight:700;display:grid;place-items:center}
+.reperes .actif{background:#e4ecf4}.reperes .actif::before{background:var(--velours)}
+
+.comptoir{background:var(--marbre);color:#fff}
+.comptoir .cadre{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,96px);align-items:center;padding-block:0}
+.comptoir .cadre>div{padding-block:clamp(48px,6vw,90px)}
+.comptoir p{margin-top:18px}
+.comptoir img{width:100%;height:100%;max-height:620px;object-fit:cover}
+
+.faq{background:var(--mur)}
+.faq .cadre,.prix .cadre{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(32px,6vw,96px)}
+details{border-bottom:1px solid #b9b3a8}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;margin-right:5px;border:solid var(--velours);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+[open] summary::after{transform:translateY(3px) rotate(225deg)}
+details p{padding-bottom:22px}
+
+.venir{background:var(--velours);color:#fff}
+.venir .cadre{display:grid;grid-template-columns:5fr 4fr 4fr;gap:clamp(28px,4vw,64px)}
+.venir img{width:100%;height:100%;max-height:480px;object-fit:cover;object-position:22% 50%}
+@media(max-width:1020px){.venir .cadre{grid-template-columns:1fr 1fr}.venir .cadre>:last-child{grid-column:1/-1}}
+.adresse{font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.25;margin:22px 0 14px}
+.venir .actions{margin-top:26px}
+.venir h3{font-size:1.4rem;margin-bottom:8px}
+.horaires{margin-top:12px}
+.horaires li{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid #ffffff38;font-variant-numeric:tabular-nums}
+.horaires .jour{background:var(--lettre);color:var(--noir);font-weight:700;border-radius:4px}
+
+.tete{background:var(--noir);color:var(--lettre)}
+.tete .cadre{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(24px,4vw,56px)}
+.tete h1{font-size:clamp(2.5rem,5.6vw,4.6rem)}
+.tete .intro{margin:20px 0 28px;font-size:clamp(1.15rem,1.7vw,1.4rem);max-width:34ch}
+.tete img{width:100%;max-height:520px;object-fit:cover;object-position:50% 72%}
+.blocs .cadre{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px)}
+.blocs h2{font-size:clamp(1.6rem,2.6vw,2.1rem);margin-bottom:12px}
+.prix{background:#fff}
+.tarifs div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #d6d1c7}
+.tarifs dd{font-weight:700;white-space:nowrap}
+.prix h3{margin:28px 0 4px}
+.texte{background:var(--mur)}.texte .cadre>*{max-width:760px}
+.texte h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:20px}.texte h2{font-size:1.5rem;margin:32px 0 8px}.texte .actions{margin-top:24px}
+
+footer{background:var(--noir);color:var(--lettre);display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 48px;padding:48px var(--marge)}
+footer .marque{font-size:1.7rem;margin-bottom:6px}
+footer address{font-style:normal}
+footer nav{display:flex;flex-direction:column}
+.barre{display:none}
+
+@media(max-width:760px){
+.haut nav{gap:4px 12px;margin-inline:0;flex:1 0 100%;justify-content:space-between;white-space:nowrap}
+.vitrine,.trio,.visite .cadre,.comptoir .cadre,.faq .cadre,.prix .cadre,.venir .cadre,.tete .cadre,.blocs .cadre{grid-template-columns:minmax(0,1fr)}
+.enseigne{font-size:15.7vw}.enseigne span{display:block}
+.devanture h1{row-gap:14px}
+.porte{border-right:0;border-bottom:10px solid #0d0e10;gap:20px}
+.verre img{height:auto;aspect-ratio:1/1.1}
+.comptoir .cadre{padding-inline:0;gap:0}.comptoir .cadre>div{padding-inline:var(--marge)}
+.tete img{aspect-ratio:4/3}.venir img{max-height:none;aspect-ratio:1}
+footer{flex-direction:column}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.barre{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:5;background:var(--noir);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #ffffff2e}
+.barre a{display:grid;place-items:center;min-height:60px;color:var(--lettre);font-weight:700;text-decoration:none}
+.barre a:first-child{background:var(--lettre);color:var(--noir)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.barre,.haut,.actions{display:none}}

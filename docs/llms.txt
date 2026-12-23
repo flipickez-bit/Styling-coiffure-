@@ -1,0 +1,34 @@
+# Styling Coiffure
+
+> Salon de coiffure mixte (femme, homme, enfant) à Nice ouest, enseigne présente depuis 1966.
+
+- Adresse : 84 rue Auguste Pégurier, 06200 Nice, France (secteur Arénas – Cassin)
+- Téléphone et rendez-vous : 04 93 71 74 13
+- Horaires : du mardi au samedi, de 10h à 18h. Fermé lundi et dimanche.
+- À ne pas confondre avec « Styling C » (rue du Congrès) ni « Styl Coiffure » (avenue de la Californie), deux autres salons niçois.
+
+## Pages
+
+- [Accueil](index.html) : présentation, horaires, questions fréquentes
+- [Coiffure femme](coiffeur-femme-nice.html) : coupe, couleur, brushing, mise en plis, chignon
+- [Coiffure homme](coiffeur-homme-nice.html) : ciseaux, tondeuse, enfants
+
+## Questions fréquentes
+
+### Où se trouve Styling Coiffure à Nice ?
+Le salon est au 84 rue Auguste Pégurier, 06200 Nice, dans le secteur Arénas – Cassin, à l’ouest de Nice. On le reconnaît à sa devanture noire et à son enseigne en lettres claires.
+
+### Quels sont les horaires du salon ?
+Le salon est ouvert du mardi au samedi, de 10h à 18h. Il est fermé le lundi et le dimanche. Un jour férié ou pendant les vacances, mieux vaut appeler avant de venir.
+
+### Comment prendre rendez-vous ?
+Par téléphone au 04 93 71 74 13, aux heures d’ouverture. Dites ce que vous souhaitez et si vous avez les cheveux longs ou épais : le bon temps vous sera réservé.
+
+### Le salon coiffe-t-il les hommes et les enfants ?
+Oui. Styling Coiffure est un salon mixte : femmes, hommes et enfants.
+
+### Quels sont les tarifs ?
+Les tarifs sont affichés au salon. Pour un prix selon votre longueur et la prestation voulue, appelez le 04 93 71 74 13.
+
+### Peut-on acheter des produits coiffants sur place ?
+Oui. Une étagère de soins et de produits coiffants est en vente au comptoir, dont des soins L’Oréal Professionnel.
