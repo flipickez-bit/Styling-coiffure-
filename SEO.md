@@ -18,7 +18,7 @@ Google, Planity, PagesJaunes et Fresha n'étaient pas ouvrables depuis l'environ
 ## Fait dans le site
 
 - Une page par intention : accueil (marque + Nice ouest), femme, homme. Pas de pages « quartier » copiées-collées, que Google sanctionne.
-- Données structurées : `HairSalon`, horaires, `Service`, `FAQPage`, fil d'Ariane. Pas de note dans le code : Google n'affiche pas d'étoiles pour les avis qu'un commerce publie sur lui-même.
+- Données structurées : `HairSalon`, horaires, coordonnées GPS, `Service`, `FAQPage`, fil d'Ariane. Pas de note dans le code : Google n'affiche pas d'étoiles pour les avis qu'un commerce publie sur lui-même.
 - GEO (réponses des IA) : faits courts et citables, FAQ en texte visible, `llms.txt`, robots ouverts à tous. `llms.txt` est un bonus : son effet n'est pas prouvé.
 - Site léger : pas de cookie ni de script externe, images WebP.
 
@@ -28,7 +28,7 @@ Google, Planity, PagesJaunes et Fresha n'étaient pas ouvrables depuis l'environ
 2. **Avis** : demander à chaque client content, avec un QR code au comptoir. Répondre à tous.
 3. **Tarifs** : remplir `salon.config.json`.
 4. **Domaine** : le réserver, remplir `url`, relancer le build, puis envoyer `sitemap.xml` dans Google Search Console et Bing Webmaster Tools.
-5. **Même nom, adresse, téléphone partout** : PagesJaunes semble lister cette adresse sous le nom « Marie José Henique » et un autre annuaire sous « Styling Coiffure Marie-José ». À corriger ou réclamer si c'est bien le salon.
+5. **Même nom, adresse, téléphone partout** : PagesJaunes et un autre annuaire semblent encore lister le salon au nom de l'ancienne exploitante, dont l'entreprise est radiée. À réclamer et corriger.
 6. **Photos** : en ajouter hors Noël, et des coupes réalisées, avec l'accord écrit des personnes visibles.
 
 Aucune position n'est garantie : la distance du client et les avis pèsent lourd dans le classement local.
@@ -37,7 +37,8 @@ Aucune position n'est garantie : la distance du client et les avis pèsent lourd
 
 - Fiche FNC : https://www.fnc.fr/salons-de-coiffure/06088-nice/bgjabhjcighjcdifhad.htm (adresse, téléphone, horaires)
 - Ville Pratique : https://www.villepratique.fr/coiffeurs/nice-06000/styling-coiffure (horaires)
-- Societe.com : https://www.societe.com/societe/styling-coiffure-343707329.html (SIREN ; société créée en 1988, l'enseigne indique 1966)
+- Registre des entreprises : https://annuaire-entreprises.data.gouv.fr (ancien SIREN 343 707 329 radié : ne pas l'utiliser)
+- Géoplateforme IGN : https://data.geopf.fr/geocodage (coordonnées GPS)
 - Arenas Coiffure : https://www.planity.com/arenas-coiffure-06200-nice-yyx
 - Styling C : https://www.planity.com/styling-c-06000-nice
 - HairNice : https://www.hair-nice.fr/ ; Nathalie Calderini : https://www.nathaliecalderini.com/

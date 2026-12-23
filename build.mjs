@@ -49,6 +49,7 @@ const salonLd = {
   '@type': 'HairSalon', '@id': base + '/#salon', name: c.nom, foundingDate: String(c.depuis), telephone: intl,
   description: `Salon de coiffure mixte à Nice ouest depuis ${c.depuis} : femme, homme et enfant.`,
   address: { '@type': 'PostalAddress', streetAddress: c.rue, postalCode: c.codePostal, addressLocality: c.ville, addressRegion: 'Provence-Alpes-Côte d’Azur', addressCountry: 'FR' },
+  geo: { '@type': 'GeoCoordinates', latitude: c.gps[0], longitude: c.gps[1] },
   areaServed: { '@type': 'City', name: 'Nice' }, hasMap: maps,
   openingHoursSpecification: groupes.filter(g => g.v).map(g => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: EN.slice(g.deb, g.fin + 1), opens: g.v.split('-')[0], closes: g.v.split('-')[1] })),
   ...(base && { url: base + '/', image: ['facade-l', 'salon-l', 'fauteuil-l'].map(i => `${base}/img/${i}.webp`) }),
@@ -210,7 +211,7 @@ service('coiffeur-homme-nice.html', {
 const L = c.legal, vide = '<mark>À compléter avant la mise en ligne</mark>';
 page('mentions-legales.html', { titre: `Mentions légales | ${c.nom}`, desc: `Mentions légales du site ${c.nom}.`, noindex: true,
   corps: `<section class="texte"><div class="cadre"><h1>Mentions légales</h1>
-<h2>Éditeur</h2><p>${e(c.nom)}${L.formeJuridique ? ', ' + e(L.formeJuridique) : ''}<br>${e(adresse)}<br>SIREN ${e(L.siren)}<br>Téléphone : ${c.telephone}${L.email ? `<br>${e(L.email)}` : ''}</p>
+<h2>Éditeur</h2><p>${e(c.nom)}${L.formeJuridique ? ', ' + e(L.formeJuridique) : ''}<br>${e(adresse)}<br>SIREN : ${e(L.siren) || vide}<br>Téléphone : ${c.telephone}${L.email ? `<br>${e(L.email)}` : ''}</p>
 <p>Forme juridique et capital : ${e(L.formeJuridique) || vide}</p><p>Directeur ou directrice de la publication : ${e(L.directeurPublication) || vide}</p>
 <h2>Hébergeur</h2><p>${e(L.hebergeur) || vide}</p>
 <h2>Données personnelles</h2><p>Ce site n’a ni formulaire, ni cookie, ni outil de mesure d’audience. Les polices et images sont servies par le site lui-même. Le lien « Itinéraire » ouvre Google Maps, qui applique ses propres règles.</p>
@@ -243,6 +244,6 @@ ${faq.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 out('robots.txt', `User-agent: *\nAllow: /\n${base ? `\nSitemap: ${base}/sitemap.xml\n` : ''}`);
 if (base) out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'coiffeur-femme-nice.html', 'coiffeur-homme-nice.html'].map(p => `<url><loc>${base}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 else { rmSync(new URL('docs/sitemap.xml', import.meta.url), { force: true }); console.warn('⚠ url vide : ni canonical, ni sitemap, ni image de partage.'); }
-for (const k of ['formeJuridique', 'directeurPublication', 'hebergeur']) if (!L[k]) console.warn(`⚠ legal.${k} à compléter`);
+for (const k of ['siren', 'formeJuridique', 'directeurPublication', 'hebergeur']) if (!L[k]) console.warn(`⚠ legal.${k} à compléter`);
 for (const k of ['femme', 'homme', 'enfant']) if (!c.tarifs[k].length) console.warn(`⚠ tarifs.${k} vides`);
 console.log('Site généré dans docs/');

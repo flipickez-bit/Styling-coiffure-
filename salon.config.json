@@ -7,6 +7,7 @@
   "rue": "84 rue Auguste Pégurier",
   "codePostal": "06200",
   "ville": "Nice",
+  "gps": [43.670847, 7.218663],
   "horaires": { "mardi": ["10:00", "18:00"], "mercredi": ["10:00", "18:00"], "jeudi": ["10:00", "18:00"], "vendredi": ["10:00", "18:00"], "samedi": ["10:00", "18:00"] },
   "fermeturesExceptionnelles": [],
   "ficheGoogle": "",
@@ -19,5 +20,5 @@
     "homme": [],
     "enfant": []
   },
-  "legal": { "siren": "343 707 329", "formeJuridique": "", "directeurPublication": "", "hebergeur": "", "email": "" }
+  "legal": { "siren": "", "formeJuridique": "", "directeurPublication": "", "hebergeur": "", "email": "" }
 }
